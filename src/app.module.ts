@@ -5,10 +5,11 @@ import { UserModule } from './user/user.module';
 import { AuthModule } from './auth/auth.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { CategoriesModule } from './categories/categories.module';
 console.log("111");
 
 @Module({
-  imports: [UserModule, AuthModule, ConfigModule.forRoot({ isGlobal: true, }), TypeOrmModule.forRootAsync({
+  imports: [UserModule, AuthModule, CategoriesModule, ConfigModule.forRoot({ isGlobal: true, }), TypeOrmModule.forRootAsync({
     imports: [ConfigModule],
     useFactory: (configService: ConfigService) => ({
       type: 'postgres',
@@ -17,11 +18,11 @@ console.log("111");
       username: configService.get("DB_USERNAME"),
       password: configService.get("DB_PASSWORD"),
       database: configService.get("DB_NAME"),
-      synchronize: false,
+      synchronize: true,
       entities: [__dirname + '/**/*.entity{.js,.ts}']
     }),
     inject: [ConfigService],
-  }),],
+  }), CategoriesModule,],
   controllers: [AppController],
   providers: [AppService],
 })
