@@ -8,6 +8,9 @@ export class Category {
     @Column()
     name: string
 
+    @Column({ nullable: true })
+    icon: string
+
     @CreateDateColumn()
     createdAt: Date
 
