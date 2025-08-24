@@ -6,7 +6,8 @@ import { AuthModule } from './auth/auth.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { CategoriesModule } from './categories/categories.module';
-console.log("111");
+import { ProductsModule } from './products/products.module';
+import { ReviewModule } from './review/review.module';
 
 @Module({
   imports: [UserModule, AuthModule, CategoriesModule, ConfigModule.forRoot({ isGlobal: true, }), TypeOrmModule.forRootAsync({
@@ -22,7 +23,7 @@ console.log("111");
       entities: [__dirname + '/**/*.entity{.js,.ts}']
     }),
     inject: [ConfigService],
-  }), CategoriesModule,],
+  }), CategoriesModule, ProductsModule, ReviewModule,],
   controllers: [AppController],
   providers: [AppService],
 })
