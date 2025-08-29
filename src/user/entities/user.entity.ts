@@ -23,4 +23,11 @@ export class User {
 
     @OneToMany(() => Review, review => review.product)
     reviews: Review[];
+
+    @Column({
+        type: 'varchar',
+        default: 'client'
+    })
+    role: string;
 }
+
